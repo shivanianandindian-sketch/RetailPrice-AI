@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetailPrice AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="/" class="brand">🛒 RetailPrice <span>AI</span></a>
+
+        <div class="top-actions">
+            <button id="themeToggle" class="theme-btn" type="button">
+                🌙 Dark Mode
+            </button>
+
+            {% if session.get('username') %}
+                <span class="welcome">Hello, {{ session.get('username') }}!</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <script>
+        const toggle = document.getElementById("themeToggle");
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        function updateThemeButton() {
+            toggle.textContent = document.body.classList.contains("dark")
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
+        }
+
+        updateThemeButton();
+
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+
+            localStorage.setItem(
+                "theme",
+                document.body.classList.contains("dark") ? "dark" : "light"
+            );
+
+            updateThemeButton();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>RetailPrice <span>AI</span></h1>
+    <p>Predict Demand • Smart Pricing • Better Profits</p>
+    <p class="hero-subtitle">Your intelligent retail business assistant</p>
+</section>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>📊 Make a Prediction</h2>
+
+        <form method="POST" class="prediction-form">
+
+            <div class="form-group">
+                <label for="product_store">Select Product & Store</label>
+                <select name="product_store" id="product_store" required>
+                    <option value="">Choose Product & Store</option>
+
+                    {% for pair in product_store_options %}
+                    <option value="{{ pair.item_id }}|{{ pair.store_id }}">
+                        {{ pair.item_id }} - {{ pair.store_id }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Forecast Date</label>
+                <input type="date" name="forecast_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Selling Price ($)</label>
+                <input
+                    type="number"
+                    name="selling_price"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="8.00"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Cost Price ($)</label>
+                <input
+                    type="number"
+                    name="cost_price"
+                    min="0"
+                    step="0.01"
+                    placeholder="5.00"
+                    required>
+            </div>
+
+            <button type="submit" class="predict-btn">
+                ✨ Predict Demand
+            </button>
+
+        </form>
+
+        <p class="hint">
+            Enter a valid item-store combination from the dataset.
+        </p>
+    </section>
+
+    {% if error %}
+        <div class="error-box">
+            ⚠️ {{ error }}
+        </div>
+    {% endif %}
+
+    {% if result %}
+    <section class="results">
+        <h2>✅ Prediction Results</h2>
+
+        <div class="result-grid">
+            <div class="result-card">
+                <p>📦 Predicted Demand</p>
+                <h3>{{ result.predicted_demand }} units</h3>
+            </div>
+
+            <div class="result-card">
+                <p>💰 Estimated Revenue</p>
+                <h3>${{ "%.2f"|format(result.revenue) }}</h3>
+            </div>
+
+            <div class="result-card">
+                <p>📈 Estimated Profit</p>
+                <h3>${{ "%.2f"|format(result.estimated_profit) }}</h3>
+            </div>
+        </div>
+
+        <p class="saved-message">✓ Prediction saved to your history.</p>
+    </section>
+    {% endif %}
+
+    <section class="panel history-panel">
+        <div class="history-heading">
+            <h2>🕒 Your Prediction History</h2>
+            <span>{{ history|length }} records</span>
+        </div>
+
+        {% if history %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Store</th>
+                        <th>Date</th>
+                        <th>Selling Price</th>
+                        <th>Cost Price</th>
+                        <th>Demand</th>
+                        <th>Revenue</th>
+                        <th>Profit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row.item_id }}</td>
+                        <td>{{ row.store_id }}</td>
+                        <td>{{ row.forecast_date }}</td>
+                        <td>${{ "%.2f"|format(row.selling_price) }}</td>
+                        <td>${{ "%.2f"|format(row.cost_price) }}</td>
+                        <td>{{ row.predicted_demand }}</td>
+                        <td>${{ "%.2f"|format(row.revenue) }}</td>
+                        <td>${{ "%.2f"|format(row.estimated_profit) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-history">
+                No predictions yet. Make your first prediction!
+            </p>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    <p>RetailPrice AI | Smart Retail Demand Forecasting</p>
+</footer>
+
+{% endblock %}

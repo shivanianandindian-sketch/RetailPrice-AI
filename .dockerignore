@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+retailprice.db
+data/raw/
+models/best_model.joblib
+notebooks/

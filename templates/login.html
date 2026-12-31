@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to RetailPrice <span>AI</span></h1>
+    <p>Smarter Pricing. Higher Profits.</p>
+</section>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Welcome Back 👋</h1>
+        <p>Login to manage your retail business.</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <button class="auth-btn" type="submit">
+                Login to Dashboard
+            </button>
+        </form>
+
+        <div class="auth-link">
+            New shopkeeper?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
