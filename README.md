@@ -37,33 +37,40 @@ The application combines an end-to-end machine learning pipeline with a Flask we
 
 <!-- Add your application screenshots here after deployment -->
 
-| Dashboard | Demand Prediction |
-|---|---|
-| Add dashboard screenshot | Add prediction result screenshot |
+## 🖥️ Application Preview
 
-| Login Page | Prediction History |
-|---|---|
-| Add login screenshot | Add history screenshot |
+### Web Application
 
----
+| Dashboard | Login Page |
+|---|---|
+| ![Dashboard](screenshots/dashboard.png) | ![Login](screenshots/login.png) |
+
+| Demand Prediction | Prediction History |
+|---|---|
+| ![Prediction](screenshots/prediction.png) | ![History](screenshots/pred_his.png) |
+
+### Exploratory Data Analysis
+
+| Category Sales | Store Sales |
+|---|---|
+| ![Category Sales](screenshots/category_sales.png) | ![Store Sales](screenshots/store_sales.png) |
+
+![Daily Sales Trend](screenshots/daily_sales_trend.png)
 
 ## 🏗️ System Architecture
 
 The application follows an end-to-end machine learning architecture, from raw data processing to model serving.
 
-```mermaid
 flowchart TD
-    A["📂 Walmart M5 Dataset"] --> B["🧹 Data Cleaning & Preparation"]
-    B --> C["📊 Exploratory Data Analysis"]
-    C --> D["⚙️ Feature Engineering"]
-    D --> E["🤖 Model Training"]
-    E --> F["🎯 Hyperparameter Tuning"]
-    F --> G["💾 Saved Random Forest Model"]
-    G --> H["🐍 Prediction Module"]
-    H --> I["🌐 Flask Web Application"]
-    I --> J["👤 Retail User"]
-    J --> K["📈 Demand, Revenue & Profit Estimates"]
-```
+    A["Walmart M5 Dataset"] --> B["Data Cleaning and Preparation"]
+    B --> C["Exploratory Data Analysis"]
+    C --> D["Feature Engineering"]
+    D --> E["Model Training"]
+    E --> F["Hyperparameter Tuning"]
+    F --> G["Saved Random Forest Model"]
+    G --> H["Prediction Module"]
+    H --> I["Flask Web Application"]
+    I --> J["Demand, Revenue and Profit Estimates"]
 
 ### 🔄 Machine Learning Workflow
 
@@ -147,9 +154,9 @@ Three regression algorithms were evaluated.
 
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
-| Linear Regression | 0.9378 | 1.7639 | 0.6116 |
-| Decision Tree | 0.9433 | 1.8509 | 0.5724 |
-| Random Forest | 0.9117 | 1.7046 | 0.6373 |
+| Linear Regression | 0.9382 | 1.7644 | 0.6144 |
+| Decision Tree | 0.9450 | 1.8592 | 0.5719 |
+| Random Forest | 0.9118 | 1.7005 | 0.6419 |
 | **Tuned Random Forest** | **0.9113** | **1.6995** | **0.6395** |
 
 <details>
